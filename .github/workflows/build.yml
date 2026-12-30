@@ -1,0 +1,31 @@
+name: ESP32 Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ESP32 firmware
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Install ESP32 Xtensa toolchain
+        uses: esp-rs/xtensa-toolchain@v1.6
+        with:
+          buildtargets: esp32
+          version: 1.100.0.0
+          default: true
+
+      - name: Build firmware
+        run: cargo build --release
