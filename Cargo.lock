@@ -348,6 +348,7 @@ dependencies = [
  "esp-hal",
  "esp-log",
  "esp-rtos",
+ "log",
 ]
 
 [[package]]
